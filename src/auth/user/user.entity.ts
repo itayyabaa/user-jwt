@@ -1,18 +1,16 @@
-/* eslint-disable prettier/prettier */
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
-// This annotation tells TypeORM that this class is a database table
-@Entity()
+@Entity('users')
 export class User {
-    // The 'id' field will be the primary key and auto-incremented
-    @PrimaryGeneratedColumn()
-    id: number;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    // The 'email' field must be unique for each user
-    @Column({ unique: true })
-    email: string;
+  @Column()
+  name: string;
 
-    // The 'password' field stores the user's password
-    @Column()
-    password: string;
+  @Column({ unique: true })
+  email: string;
+
+  @Column()
+  password: string;
 }

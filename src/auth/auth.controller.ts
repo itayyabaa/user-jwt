@@ -1,18 +1,29 @@
-/* eslint-disable prettier/prettier */
-import { Controller, Post, Body } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards, Get, Request } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { JwtAuthGuard } from './jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
   constructor(private authService: AuthService) {}
 
-  @Post('signup')
-  signup(@Body() body: { email: string; password: string }) {
-    return this.authService.signup(body.email, body.password);
+  // REGISTER USER
+  @Post('register')
+  register(@Body() body: RegisterDto) {
+    return this.authService.register(body.name, body.email, body.password);
   }
 
+  // LOGIN USER
   @Post('login')
-  login(@Body() body: { email: string; password: string }) {
+  login(@Body() body: LoginDto) {
     return this.authService.login(body.email, body.password);
+  }
+
+  // PROTECTED ROUTE
+  @UseGuards(JwtAuthGuard)
+  @Get('profile')
+  getProfile(@Request() req) {
+    return req.user;
   }
 }
